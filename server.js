@@ -129,7 +129,7 @@ async function viaGemini({ prompt, ratio, seed }) {
   if (r.status === 400) r = await call(false); // some image models reject "seed": retry without it
   const data = await r.json().catch(() => ({}));
 
-  if (r.status === 429) { const e = new Error('Gemini quota or rate limit reached.'); e.status = 429; throw e; }
+  if (r.status === 429) { const e = new Error(`Gemini quota reached: ${data?.error?.message || 'rate limit'}`); e.status = 429; throw e; }
   if (!r.ok) {
     const msg = data?.error?.message || `Gemini returned ${r.status}.`;
     throw new Error(r.status === 400 || r.status === 403 || r.status === 404 ? `Gemini error: ${msg}` : msg);
@@ -145,7 +145,15 @@ async function viaGemini({ prompt, ratio, seed }) {
 }
 
 async function makeImage(args) {
-  if (PROVIDER === 'gemini') return viaGemini(args);
+  if (PROVIDER === 'gemini') {
+    try { return { ...(await viaGemini(args)), provider: 'gemini' }; }
+    catch (err) {
+      console.error('[gemini failed]', err.status || '', err.message);
+      if (process.env.FALLBACK === 'off') throw err;
+      try { return { ...(await viaPollinations(args)), provider: 'pollinations', fallbackReason: err.message }; }
+      catch (err2) { console.error('[pollinations failed]', err2.message); throw err; } // report Gemini's reason
+    }
+  }
   if (PROVIDER === 'huggingface') return viaHuggingFace(args);
   try { return await viaPollinations(args); }
   catch (err) {
@@ -182,16 +190,16 @@ app.post('/api/generate', rateLimit, async (req, res) => {
 
   const started = Date.now();
   try {
-    const { buffer, type } = await makeImage({ prompt: finalPrompt, width: sz.width, height: sz.height, ratio: sz.ratio, seed });
+    const { buffer, type, provider, fallbackReason } = await makeImage({ prompt: finalPrompt, width: sz.width, height: sz.height, ratio: sz.ratio, seed });
     res.json({
       image: `data:${type};base64,${buffer.toString('base64')}`,
       prompt: text, style, styleLabel: s.label, size, width: sz.width, height: sz.height,
-      seed, finalPrompt, ms: Date.now() - started
+      seed, finalPrompt, ms: Date.now() - started, provider: provider || PROVIDER, fallbackReason
     });
   } catch (err) {
     const rate = err.status === 429;
     res.status(rate ? 429 : err.name === 'AbortError' ? 504 : 502).json({
-      error: rate ? 'The image service is busy or over quota. Retrying shortly…'
+      error: rate ? `${err.message || 'The image service is busy or over quota.'} Retrying shortly…`
         : err.name === 'AbortError' ? 'The image took too long to generate. Please try again.'
         : err.message || 'Image generation failed.',
       retryAfter: rate ? (PROVIDER === 'gemini' ? 20 : 16) : undefined
