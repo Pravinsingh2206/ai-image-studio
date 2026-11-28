@@ -144,7 +144,7 @@
         throw new Error(data.error || 'Image generation failed.');
       }
       showResult(data);
-      setStatus('Done. Save it to your portfolio or tweak the prompt and run again.');
+      if (!data.fallbackReason) setStatus('Done. Save it to your portfolio or tweak the prompt and run again.');
     } catch (err) {
       setStatus(err.message || 'Something went wrong. Please try again.', true);
       if (!current) el.placeholder.hidden = false;
@@ -160,7 +160,9 @@
     el.result.alt = `AI-generated image: ${data.prompt}`;
     el.result.hidden = false;
     el.placeholder.hidden = true;
-    el.meta.textContent = `${data.styleLabel} · ${data.width}×${data.height} · seed ${data.seed} · ${(data.ms / 1000).toFixed(1)}s`;
+    const via = data.provider === 'gemini' ? 'Gemini' : data.provider === 'pollinations' ? 'Pollinations' : data.provider;
+    el.meta.textContent = `${data.styleLabel} · ${data.width}×${data.height} · seed ${data.seed} · ${(data.ms / 1000).toFixed(1)}s · via ${via}`;
+    if (data.fallbackReason) setStatus('Gemini was unavailable (' + data.fallbackReason.slice(0, 110) + '), so the backup image service was used.');
     el.seed.placeholder = `Last seed: ${data.seed}`;
     [el.save, el.download, el.copy].forEach((b) => (b.disabled = false));
   }
