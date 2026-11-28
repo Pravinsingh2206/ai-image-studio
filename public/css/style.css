@@ -1,139 +1,75 @@
-/* AI Image Studio - styles
-   Palette: ink #161a33 · paper #f3f4fa · cobalt #2f3fe0 · violet #7a4cf0 · mint #7fe8c8 */
-:root {
-  --ink: #161a33;
-  --ink-soft: #4b5072;
-  --paper: #f3f4fa;
-  --surface: #ffffff;
-  --line: #dcdff0;
-  --cobalt: #2f3fe0;
-  --violet: #7a4cf0;
-  --mint: #7fe8c8;
-  --danger: #c4264b;
-  --radius: 14px;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #eceefc; --ink-soft: #a6abd1; --paper: #0f1226; --surface: #181c38;
-    --line: #2b3060; --cobalt: #7d8bff; --violet: #a68bff; --danger: #ff7b9a;
-  }
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--font-body); }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+# Project Report – AI Image Generation Project
 
-/* Header */
-.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .7rem clamp(1rem, 4vw, 3rem); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 700 1.15rem var(--font-display); }
-.site-header nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-.site-header nav a { text-decoration: none; font-weight: 500; color: var(--ink-soft); }
-.site-header nav a:hover { color: var(--cobalt); }
-.count { display: inline-block; min-width: 1.4em; padding: 0 .4em; border-radius: 99px; background: var(--cobalt); color: #fff; font-size: .75rem; text-align: center; }
+**Name:** Pravin Singh  **Roll No.:** 150096726110
+**Course:** Generative AI & Prompt Engineering – Individual Mini Project
+**Topic:** Experiment with descriptive prompts to generate images in different styles
+**Deliverable:** AI-generated image portfolio (website)
+**Live site:** <paste your Render URL>  **GitHub repo:** <paste your repo URL>
 
-/* Studio */
-.studio { padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 2rem; max-width: 1280px; margin: 0 auto; }
-.studio-intro { max-width: 46rem; margin-bottom: 1.6rem; }
-.studio-intro h1 { font: 700 clamp(2rem, 5vw, 3.4rem)/1.05 var(--font-display); letter-spacing: -.02em; margin: 0 0 .7rem; }
-.studio-intro p { margin: 0; color: var(--ink-soft); font-size: 1.1rem; max-width: 40rem; }
-.studio-grid { display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: 1.4rem; align-items: start; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
-.controls { display: flex; flex-direction: column; gap: .55rem; }
-.field-label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .25rem; }
-textarea, input, select { width: 100%; min-width: 0; text-overflow: ellipsis; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .65rem .75rem; }
-textarea { resize: vertical; min-height: 96px; }
-.prompt-meta { text-align: right; font-size: .8rem; color: var(--ink-soft); margin-top: -.3rem; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+> Items in <angle brackets> are for you to fill in after you actually run the tools and prompts. Add your own screenshots in `docs/screenshots/`. Write the observations in your own words: you will be asked to explain them.
 
-.coach { border: 1px dashed var(--line); border-radius: 10px; padding: .7rem .8rem; }
-.coach-title { margin: 0 0 .45rem; font-size: .85rem; color: var(--ink-soft); }
-.chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
-.chip { font: 500 .82rem var(--font-body); border-radius: 99px; padding: .25rem .7rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
-.chip.done { background: color-mix(in srgb, var(--mint) 35%, transparent); border-color: var(--mint); cursor: default; }
-.chip.todo:hover { border-color: var(--cobalt); color: var(--cobalt); }
+---
 
-fieldset.styles { border: 0; padding: 0; margin: .2rem 0; }
-.style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
-.style-opt { position: relative; }
-.style-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.style-opt span { display: flex; align-items: center; gap: .5rem; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: .88rem; font-weight: 500; }
-.style-opt i { width: 22px; height: 22px; border-radius: 6px; flex: none; }
-.style-opt input:checked + span { border-color: var(--cobalt); box-shadow: 0 0 0 2px var(--cobalt); }
-.style-opt input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+## 1. Problem and objectives
+**Problem:** Beginners get disappointing images from AI because their prompts are vague, and they rarely compare how wording and style change a result.
+**Objectives:**
+1. Build a website that turns a text prompt into an image in a chosen style.
+2. Test how prompt wording and prompting techniques change the output.
+3. Verify the outputs and document what works and what fails.
 
-.btn { font: 600 .95rem var(--font-body); padding: .65rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.btn:hover:not(:disabled) { border-color: var(--cobalt); color: var(--cobalt); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn.primary { background: linear-gradient(120deg, var(--cobalt), var(--violet)); color: #fff; border: 0; padding: .85rem 1.2rem; font-size: 1.02rem; margin-top: .4rem; }
-.btn.primary:hover:not(:disabled) { color: #fff; filter: brightness(1.08); }
-.btn.ghost { background: transparent; }
-.status { min-height: 1.4em; margin: 0; font-size: .9rem; color: var(--ink-soft); }
-.status.error { color: var(--danger); }
+**How Generative AI helps:** a diffusion model creates original images from text, so a student can iterate on visual ideas in seconds without design skills.
 
-/* Stage */
-.stage { position: sticky; top: 84px; }
-.canvas { position: relative; margin: 0; width: 100%; aspect-ratio: 1 / 1; max-height: 74vh; margin-inline: auto; border-radius: 12px; overflow: hidden; background: repeating-conic-gradient(color-mix(in srgb, var(--line) 55%, transparent) 0 25%, transparent 0 50%) 0 0 / 28px 28px; border: 1px solid var(--line); display: grid; place-items: center; }
-.canvas[data-ratio="landscape"] { aspect-ratio: 16 / 9; }
-.canvas[data-ratio="portrait"] { aspect-ratio: 9 / 16; width: auto; height: min(74vh, 640px); }
-.canvas img#result { width: 100%; height: 100%; object-fit: cover; }
-.placeholder, .loader { text-align: center; color: var(--ink-soft); display: grid; place-items: center; gap: .4rem; padding: 1rem; background: color-mix(in srgb, var(--surface) 80%, transparent); border-radius: 12px; }
-.loader { position: absolute; inset: 0; background: color-mix(in srgb, var(--surface) 90%, transparent); }
-[hidden] { display: none !important; }
-.spinner { width: 38px; height: 38px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--cobalt); animation: spin .9s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.meta { font-size: .85rem; color: var(--ink-soft); margin: .8rem 0 .5rem; min-height: 1.3em; }
-.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+## 2. Fundamentals (write each in 3–4 lines of your own words)
+- AI vs Machine Learning vs Deep Learning vs Generative AI: <...>
+- Large Language Models, tokens and context windows: <...>
+- How image models (diffusion) differ from LLMs: <...>
+- Hallucinations in images (extra fingers, garbled text) and why they happen: <...>
 
-/* Sections */
-.section { max-width: 1280px; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem); }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.3rem; }
-.section h2 { font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--font-display); margin: 0 0 .3rem; letter-spacing: -.01em; }
-.section-head p { margin: 0; color: var(--ink-soft); max-width: 40rem; }
-.section-tools { display: flex; gap: .5rem; }
-.section-tools select { width: auto; }
+## 3. AI tools explored (minimum three)
+| Tool | Used for | What I observed |
+|---|---|---|
+| Claude | Generating the website code and structure; improving prompts | <...> |
+| Gemini API (image model) via my Node backend | Generating the images on the live site | <...> |
+| <ChatGPT / Perplexity / Copilot / NotebookLM / Gemini chat> | <e.g. comparing prompt ideas, researching how image models work> | <...> |
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-.card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--line); }
-.card-body { padding: .8rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-.card-style { font-weight: 600; font-size: .85rem; color: var(--cobalt); }
-.card-prompt { font-size: .88rem; margin: 0; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.card-actions { display: flex; gap: .4rem; }
-.card-actions .btn { padding: .35rem .6rem; font-size: .8rem; }
-.empty { color: var(--ink-soft); border: 1px dashed var(--line); border-radius: var(--radius); padding: 1.5rem; text-align: center; }
+## 4. Prompts: initial vs improved (minimum five)
+Run each prompt in the studio, screenshot the result, and compare.
 
-.lab { background: color-mix(in srgb, var(--cobalt) 6%, transparent); max-width: none; }
-.lab > * { max-width: 1280px; margin-inline: auto; }
-.lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-.lab-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
-.lab-card h3 { margin: 0; font: 700 1.1rem var(--font-display); }
-.lab-card .why { margin: 0; font-size: .9rem; color: var(--ink-soft); }
-.lab-card blockquote { margin: 0; padding: .6rem .8rem; border-left: 3px solid var(--mint); background: var(--paper); border-radius: 0 8px 8px 0; font-size: .9rem; }
-.lab-card .btn { align-self: flex-start; margin-top: auto; }
+| # | Technique | Initial prompt | Improved prompt | Style | Observation (what changed?) |
+|---|---|---|---|---|---|
+| 1 | Zero-shot | A lighthouse on a cliff | A weathered white lighthouse on a rocky cliff during a storm, waves crashing below | Photorealistic | <...> |
+| 2 | One-shot | A lighthouse on a cliff | A lighthouse on a cliff, in the style of a vintage travel poster with flat colours and bold sky gradient | Flat vector | <...> |
+| 3 | Few-shot | A lighthouse on a cliff | A lighthouse on a cliff, combining the dramatic seas of Hokusai, the glowing skies of Turner and the calm of Studio Ghibli backgrounds | Oil painting | <...> |
+| 4 | Role-based | A lighthouse at dawn | As a National Geographic photographer on assignment, a lighthouse on a cliff at dawn, long exposure of the waves, golden light | Photorealistic | <...> |
+| 5 | Iterative + contextual | A lighthouse | A weathered white lighthouse on a rocky cliff during a storm, dramatic backlit clouds, wide-angle low shot, moody and epic | Fantasy art | <...> |
 
-.flow { display: flex; align-items: stretch; gap: .8rem; flex-wrap: wrap; margin: 1.2rem 0 2rem; }
-.flow-step { flex: 1 1 200px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; display: grid; gap: .3rem; }
-.flow-step span { color: var(--ink-soft); font-size: .92rem; }
-.flow-arrow { align-self: center; width: 28px; height: 2px; background: var(--cobalt); position: relative; }
-.flow-arrow::after { content: ""; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--cobalt); }
-.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-.about-grid article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
-.about-grid h3 { margin: 0 0 .5rem; font: 700 1.1rem var(--font-display); }
-.about-grid ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; color: var(--ink-soft); font-size: .93rem; }
+Also record one **same prompt, different styles** comparison (e.g. prompt #1 in anime, watercolor and cyberpunk) and one **same prompt + same seed, one word changed** comparison.
 
-.site-footer { border-top: 1px solid var(--line); padding: 1.5rem clamp(1rem, 4vw, 3rem); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-soft); font-size: .9rem; }
+## 5. How the solution works
+Browser (HTML/CSS/JS) → Node.js/Express backend (`server.js`: validates the prompt, appends the style preset, calls the image model) → image model → image returned to the browser and saved in the portfolio.
+Key features: style presets, prompt coach, seed control, portfolio, prompt lab. <Explain in your own words why each helps prompt engineering.>
 
-@media (max-width: 860px) {
-  .studio-grid { grid-template-columns: 1fr; }
-  .stage { position: static; }
-  .flow-arrow { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .spinner { animation-duration: 3s; }
-}
+## 6. Output verification and observations
+| Check | Result |
+|---|---|
+| Image matches the subject in the prompt | <...> |
+| Style matches the chosen preset | <...> |
+| Visible errors (hands, text, warped objects) | <...> |
+| Same seed reproduces a similar image (Gemini may not guarantee this) | <...> |
+| Prompts that failed and how I fixed them | <...> |
+
+## 7. Responsible AI
+- Images are AI-generated and are labelled as such when shared.
+- The backend blocks a basic list of unsafe prompts; this is not complete moderation.
+- No real people were generated to mislead. <Add anything else you considered: bias, copyright of style references, privacy.>
+
+## 8. Conclusion and learnings
+<What worked best, what you would improve, what you learned about prompt engineering.>
+
+## 9. Submission checklist
+- [ ] Live website link (Render) and GitHub repo link
+- [ ] Source files (this repository)
+- [ ] At least 5 prompts with initial and improved versions
+- [ ] Screenshots of generated images and the working site
+- [ ] Verification table completed
+- [ ] At least 3 AI tools described
